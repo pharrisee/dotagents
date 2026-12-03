@@ -32,7 +32,7 @@ Run what is installed; note a missing tool as a coverage gap rather than skippin
 | `staticcheck ./...` | real bugs (SA*), dead code | says nothing about authz |
 | `go vet ./...` | printf, lock copying, lost cancel | shallow |
 | `go test -race -count=1 ./...` | data races on exercised paths | only what tests reach |
-| `go test -fuzz=Fuzz -fuzztime=60s ./pkg` | parser/decoder panics | only where fuzz targets exist |
+| `go test -fuzz=Fuzz -fuzztime=60s ./...` | parser/decoder panics | only where fuzz targets exist |
 | `gitleaks detect --no-banner -v` or `trufflehog filesystem . --only-verified` | committed secrets | entropy-only misses |
 | `go mod verify`, `go mod tidy -diff`, `go list -m -u all` | tampering, drift, stale deps | no CVE data — that's govulncheck |
 
