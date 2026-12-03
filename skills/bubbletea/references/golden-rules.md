@@ -111,12 +111,37 @@ for i := 0; i < availableContentLines && i < len(content); i++ {
 
 // Helper function
 func truncateString(s string, maxLen int) string {
-    if len(s) <= maxLen {
+    if maxLen <= 0 {
+        return ""
+    }
+
+    if runewidth.StringWidth(s) <= maxLen {
         return s
     }
-    return s[:maxLen-1] + "…"
+
+    suffix := "…"
+    suffixWidth := runewidth.StringWidth(suffix)
+    if suffixWidth > maxLen {
+        suffix = "."
+        suffixWidth = 1
+    }
+
+    var result strings.Builder
+    width := 0
+    for _, r := range s {
+        runeWidth := runewidth.RuneWidth(r)
+        if width+runeWidth+suffixWidth > maxLen {
+            break
+        }
+        result.WriteRune(r)
+        width += runeWidth
+    }
+    result.WriteString(suffix)
+    return result.String()
 }
 ```
+
+Use `github.com/mattn/go-runewidth` for terminal-cell measurement and import `strings` for the builder. This preserves valid UTF-8 for rune boundaries, but does not preserve grapheme clusters such as flags or emoji sequences. Use a grapheme-aware package such as `github.com/rivo/uniseg` when truncating user-visible text.
 
 ### Real-World Example
 

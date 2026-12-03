@@ -644,4 +644,4 @@ github.com/evertras/bubble-table      # Interactive tables
 github.com/koki-develop/go-fzf        # Fuzzy finder
 ```
 
-See `go.mod` in template for complete list of optional dependencies.
+Choose optional dependencies only when the project needs them. Verify versions against each upstream package's module documentation.

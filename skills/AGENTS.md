@@ -4,13 +4,13 @@ Index of skills in this directory. Each skill is a `SKILL.md` under `<name>/`; t
 
 ## Skills
 
-- `go-audit` — security audit of a Go project; scanners, manual flaw classes, triage, report.
-- `go-dev` — Go development workflow: layout, commands, testing, token-efficient habits.
-- `bubbletea` — terminal UIs with Bubble Tea; templates, layout, keymaps, state, and modes.
-- `grug` — grug-brain simplicity; fires on "grug" or complexity creep. Go addendum in `grug/references/go.md`.
-- `review` — whole-project review; "grok" = deep, "skim" = quick.
-- `thematic-git` — apply GitLab Flow to branches, promotion, releases, and thematic commits.
-- `writing-for-agents` — writing docs agents consume (skills, AGENTS.md). Mechanics in `writing-for-agents/SKILL-MECHANICS.md`.
+- [`go-audit`](go-audit/SKILL.md)
+- [`go-dev`](go-dev/SKILL.md)
+- [`bubbletea`](bubbletea/SKILL.md)
+- [`grug`](grug/SKILL.md)
+- [`review`](review/SKILL.md)
+- [`thematic-git`](thematic-git/SKILL.md)
+- [`writing-for-agents`](writing-for-agents/SKILL.md)
 
 ## Conventions
 

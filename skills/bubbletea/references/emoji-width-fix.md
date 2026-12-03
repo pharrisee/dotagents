@@ -1,7 +1,7 @@
 # Emoji Width Alignment Fix for Terminal UIs
 
 **Date:** 2025-10-27
-**Source:** TFE project debugging session
+**Source:** Cross-terminal width investigation
 **Issue:** Emoji alignment breaks in WezTerm/Termux but works in Windows Terminal
 
 ---
@@ -23,15 +23,15 @@ Some emojis with variation selectors (U+FE0F) render inconsistently across termi
 
 ## Root Causes
 
-### 0. XTerm Terminals Require unicode11
+### 0. Match the Width Table to the Terminal
 
-**For xterm-based terminals:** Must configure go-runewidth properly:
+`go-runewidth` does not provide a generic `unicode11` initialization switch. Select a width policy based on the application and terminal/font combination:
 
 ```go
 import "github.com/mattn/go-runewidth"
 
-// Required initialization for xterm terminals
-// Without this, xterm won't handle emoji widths correctly
+condition := runewidth.Condition{EastAsianWidth: true}
+width := condition.StringWidth("text")
 ```
 
 ### 1. go-runewidth Bug #76 (Open since Feb 2024)
@@ -55,7 +55,7 @@ This causes padding calculations to fail:
 Different terminals handle emoji + variation selector differently:
 - **Windows Terminal:** Honors VS-16 → renders as 2 cells (colorful, wide) - slightly different handling
 - **WezTerm/Termux:** Ignores VS-16 for width → renders as 1 cell - **need identical fixes**
-- **xterm:** Requires unicode11 configuration (see above)
+- **xterm-compatible terminals:** Width depends on terminal configuration and width-table choice
 - **Kitty:** Actively adjusts width based on VS
 
 **No standard exists** - Unicode only defines width at codepoint level, not grapheme level.
@@ -64,7 +64,7 @@ Different terminals handle emoji + variation selector differently:
 
 ## The Fix
 
-**Strategy:** Strip variation selectors before width calculation AND before display in affected terminals.
+**Strategy:** Preserve original text. Use a terminal-width library for measurement and compensate only after reproducing the behavior in the affected terminal. Do not globally strip variation selectors.
 
 ### Implementation
 
@@ -74,24 +74,8 @@ func visualWidth(s string) int {
 	// Strip ANSI codes first
 	stripped := stripANSI(s)
 
-	// Strip variation selectors to work around go-runewidth bug #76
-	// VS incorrectly reports width=1 instead of width=0
-	stripped = strings.ReplaceAll(stripped, "\uFE0F", "") // VS-16 (emoji presentation)
-	stripped = strings.ReplaceAll(stripped, "\uFE0E", "") // VS-15 (text presentation)
-
 	// Now use StringWidth on the whole stripped string
 	return runewidth.StringWidth(stripped)
-}
-
-// In your icon padding function
-func (m model) padIconToWidth(icon string) string {
-	// Strip variation selectors for terminals that render emoji+VS as 1 cell
-	if m.terminalType == terminalWezTerm || m.terminalType == terminalTermux {
-		icon = strings.ReplaceAll(icon, "\uFE0F", "")
-		icon = strings.ReplaceAll(icon, "\uFE0E", "")
-	}
-
-	return padToVisualWidth(icon, 2)
 }
 ```
 
@@ -238,18 +222,6 @@ Test all view modes:
 
 ---
 
-## Code Location Reference
-
-From TFE project (reference implementation):
-- **file_operations.go:936-968** - `visualWidth()` function
-- **file_operations.go:969-983** - `visualWidthCompensated()` function
-- **file_operations.go:1237-1246** - `padIconToWidth()` function
-- **model.go:187-197** - Terminal type detection
-
-Full debugging session: `TFE/docs/EMOJI_DEBUG_SESSION_2.md`
-
----
-
 ## Quick Reference Code Snippet
 
 ```go
@@ -257,10 +229,6 @@ Full debugging session: `TFE/docs/EMOJI_DEBUG_SESSION_2.md`
 func visualWidth(s string) int {
 	// Strip ANSI escape codes
 	stripped := stripANSI(s)
-
-	// Work around go-runewidth bug #76
-	stripped = strings.ReplaceAll(stripped, "\uFE0F", "")
-	stripped = strings.ReplaceAll(stripped, "\uFE0E", "")
 
 	return runewidth.StringWidth(stripped)
 }
@@ -289,7 +257,5 @@ func stripANSI(s string) string {
 
 ---
 
-**Status:** ✅ Tested and working in TFE project (2025-10-27)
-**Affected Terminals:** WezTerm, Termux (Android)
-**Fix Complexity:** Low (2 function changes)
-**Success Rate:** 100% (alignment fixed, acceptable emoji appearance change)
+**Status:** Example workaround; validate in the target application and terminal versions.
+**Affected Terminals:** Behavior varies by terminal, font, and width library.

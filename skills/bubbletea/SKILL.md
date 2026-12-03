@@ -34,33 +34,7 @@ Full details and examples in `references/golden-rules.md`.
 
 ## Creating New Projects
 
-This project includes a production-ready template system. When this skill is bundled with a new project (via `new_project.sh`), use the existing template structure as the starting point.
-
-### Project Structure
-
-All new projects follow this architecture:
-```
-your-app/
-├── main.go              # Entry point (minimal, ~21 lines)
-├── types.go             # Type definitions, structs, enums
-├── model.go             # Model initialization & layout calculation
-├── update.go            # Message dispatcher
-├── update_keyboard.go   # Keyboard handling
-├── update_mouse.go      # Mouse handling
-├── view.go              # View rendering & layouts
-├── styles.go            # Lipgloss style definitions
-├── config.go            # Configuration management
-└── .claude/skills/bubbletea/  # This skill (bundled)
-```
-
-### Architecture Guidelines
-
-- Keep `main.go` minimal (entry point only, ~21 lines)
-- All types in `types.go` (structs, enums, constants)
-- Separate keyboard and mouse handling into dedicated files
-- One file, one responsibility
-- Maximum file size: 800 lines (ideally <500)
-- Configuration via YAML with hot-reload support
+Use the conventions already present in the project. If creating a new app, keep Bubble Tea's Elm architecture and separate model, update, and view concerns without imposing a repository-specific template.
 
 ## Available Components
 
@@ -74,17 +48,6 @@ See `references/components.md` for the complete catalog of reusable components:
 - **Status**: Status bar, title bar, breadcrumbs
 - **Preview**: Text, markdown, syntax highlighting, images, hex
 - **Tables**: Simple and interactive tables
-
-## Effects Library
-
-Beautiful physics-based animations available in the template:
-
-- 🔮 **Metaballs** - Lava lamp-style floating blobs
-- 🌊 **Wave Effects** - Sine wave distortions
-- 🌈 **Rainbow Cycling** - Animated color gradients
-- 🎭 **Layer Compositor** - ANSI-aware multi-layer rendering
-
-See `references/effects.md` for usage examples and integration patterns.
 
 ## Layout Implementation Pattern
 
