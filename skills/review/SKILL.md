@@ -1,0 +1,60 @@
+---
+name: review
+description: "Whole-project review of a codebase as it stands — not a diff — at two depths: correctness, design, security, hygiene. Use when the user says \"grok\" or \"grok the project\" (deep), says \"skim\" or asks for a quick/light/fast review (quick), or wants a full-codebase audit rather than a review of a change. For a Go-specific security audit with scanners and CVE checks, use the go-audit skill."
+license: MIT
+---
+
+Whole-project review. Scope is the codebase as it stands, not a diff: no git ranges, no changed-file filters. Single agent throughout — no sub-agents. The trigger word picks the mode: **grok** → deep, **skim** (or a quick/light/fast review) → quick.
+
+Shared evidence bar, both modes: record every finding as *file:symbol* → what's wrong → why it matters → suggested fix, verified by tracing the actual call paths — never from plausibility alone.
+
+## Quick mode
+
+### Map
+
+Read, in this order, and stop as soon as you can state what the project does and where its main data flow lives:
+
+1. **README + dependency manifest**: what it is, what it leans on.
+2. **Entrypoints + module layout**: one directory listing deep; read only entrypoint files.
+3. **Spine**: the main request/input path end to end, traced through the real files — this is where review effort goes.
+
+Completion criterion: you can state in one paragraph what the project does, its main data flow, and its exposed surface, with file references.
+
+### Sweep
+
+One combined pass over the code, in priority order:
+
+1. **Spine**: bugs, broken error handling, unhandled edge cases, races, resource leaks — verify by tracing the real call path.
+2. **Surface**: HTTP routes, CLI flags, exported APIs — auth gaps, injection, exec of untrusted input, secrets in code. Reachable paths only.
+3. **Spot-check the rest**: grep-driven, not exhaustive — TODO/FIXME, panics, swallowed errors, duplicated logic that has drifted, dead exports, contradicting docs.
+4. **Structure**: at most the one design smell that jumps out. Do not go looking for architecture to critique.
+
+### Report
+
+A single ranked list, worst first, capped at 10 findings, each tagged with its dominant axis — `[correctness]`, `[security]`, `[design]`, `[hygiene]` — no sections, no cross-axis duplication. End with one line naming the thing that most needs fixing, or "nothing significant". If the sweep turns up something bigger than a quick pass can settle — wide races, systemic rot, an unclear spine — say so and recommend deep mode.
+
+## Deep mode
+
+### Phase 1: Grok — build the mental model
+
+Read, in this order:
+
+1. **Skeleton**: entrypoint(s), module layout, dependency manifest (`go.mod`, `package.json`, …), build/run config.
+2. **Spine**: the path a request/input takes end to end through the code. Trace it by reading the real files, not names.
+3. **Surface**: what the project exposes — HTTP routes, CLI flags, exported APIs, embedded assets.
+4. **Docs**: any README, standards, ADRs, comments claiming intent.
+
+Write the model down — entrypoints, the spine (named files and functions), the surface, stated intent. This is the review map: every sweep in Phase 2 walks it, then ranges beyond it. Completion criterion: you can state what the project does, its main data flow, and its declared contracts in a paragraph, with file references.
+
+### Phase 2: Review — four sweeps
+
+Strictly sequential — finish one axis before starting the next. Each sweep starts from the spine and surface mapped in Phase 1, then extends over the rest of the tree. Cap each axis at 400 words, findings ranked worst-first.
+
+- **Correctness**: bugs, broken error handling, unhandled edge cases, races, resource leaks, off-by-one, contract mismatches between callers and callees.
+- **Design**: module boundaries, coupling, dead abstractions, and the Fowler smell baseline — Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest — judged as labelled heuristics, never hard violations; documented repo intent overrides the baseline. Judge the architecture that exists, not the one you'd build.
+- **Security**: injection, exec of untrusted input, missing auth on exposed surface, secrets in code, unsafe deserialization, dependency risk. Evidence-backed only: cite the file and the reachable path from the surface to the flaw; no theoretical findings.
+- **Hygiene**: dead code, unused exports, stubs and no-ops left behind, contradicting docs, drift between duplicated logic, tooling-ignorable warnings that signal rot. Only what a maintainer would want deleted or reconciled.
+
+### Report
+
+Four sections — `## Correctness`, `## Design`, `## Security`, `## Hygiene` — as recorded during the sweeps. Do not merge, rerank, or deduplicate across axes: a finding may legitimately appear in two, and the duplication is information (it means the same flaw bites twice). End with a one-line summary per axis: finding count + the single worst issue. Then one line overall naming the thing that most needs fixing, chosen only when one finding dominates all axes — otherwise say the axes are independent.
