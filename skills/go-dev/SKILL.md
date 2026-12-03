@@ -69,6 +69,7 @@ Practical habits for working in a Go codebase efficiently. For security see go-a
 - Modules: `go mod tidy`, `go mod verify`, `go mod download`, `go get example.com/pkg@v1.2.3`
 - Integration coverage: `go build -cover -o app .`, run with `GOCOVERDIR=<dir>`, then `go tool covdata percent -i=<dir>`
 - CPU/heap profile: collect a profile during tests or from `net/http/pprof`, then inspect it with `go tool pprof`
+- For HTTP handlers, templates, SSE, WebSockets, browser assets, or database-backed web flows, use go-web.
 
 Prefer the task runner if the repo has one (Makefile/justfile/Taskfile) — check it first; CI is ground truth for the canonical invocation.
 
