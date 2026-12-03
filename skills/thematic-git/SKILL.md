@@ -6,6 +6,8 @@ license: MIT
 
 # Thematic Git workflow
 
+Keep the workflow as small as the change permits. Add branches, promotions, or automation only for a concrete review, release, or collaboration need; complexity in branch structure creates the same maintenance risk as complexity in code.
+
 Use the lightest flow that fits the project. For a solo developer with direct, low-risk changes, use the pragmatic solo-dev flow below. For work needing review, collaboration, staged deployment, or parallel features, use GitLab Flow. Adapt either path to the repository's existing release setup; do not add permanent branches without a concrete need.
 
 ## Pragmatic solo-dev flow

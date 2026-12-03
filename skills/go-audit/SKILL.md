@@ -10,6 +10,12 @@ Audit the Go code as it ships, plus its dependency graph. Scanners nominate; tra
 
 Read-only by default: audit, report, and only patch when asked. Redact secret values in output; never send exploits at anything but localhost.
 
+## Grug mindset
+
+- Chasing every theoretical flaw creates complexity and noise. Trace only reachable paths from trust boundaries.
+- Verify a candidate before recommending an architectural fix or new security layer.
+- Preserve existing security fences until their purpose and failure mode are understood.
+
 ## Phase 0 — Map
 
 Cheap, and it aims every later step:

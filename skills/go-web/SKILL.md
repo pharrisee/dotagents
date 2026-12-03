@@ -8,6 +8,13 @@ license: MIT
 
 Prefer the standard library unless a framework or library is already established in the repository.
 
+## Grug mindset
+
+- Prefer the smallest server implementation that handles the real flow. Do not introduce frameworks, queues, or state machines without measured need.
+- Keep each handler's behavior close to the route and render the data it owns. Add packages or middleware only when a cut point becomes stable.
+- Prototype a real request/response, SSE stream, or WebSocket exchange before designing protocols around it.
+- Prefer integration tests with real `net/http` handlers and a small end-to-end suite over mock-heavy unit tests.
+
 ## HTTP and routing
 
 - Put `net/http` routing, handler, middleware, and server lifecycle code behind small, testable interfaces.

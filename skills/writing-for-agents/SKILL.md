@@ -6,6 +6,12 @@ license: MIT
 
 Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, or a doc reached by a pointer. The packaging differs; the writing does not — the same levers make each run predictable, since the agent takes the same _process_ every run. When the document is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation choice, and router skills.
 
+## Grug mindset
+
+- Complexity is the enemy of maintainable agent instructions. Keep the always-loaded file short and put uncommon branches behind clear pointers.
+- Prototype with a real prompt before designing elaborate structure. Add abstractions only after a stable cut point appears.
+- Keep behavior near the document or skill that invokes it. Remove repetition, preserve working fences, and prefer a few concrete rules over a general essay.
+
 ## Recipe: writing an AGENTS.md
 
 An AGENTS.md is loaded into every agent session in the repo, so every line costs tokens on every task. Treat it like a hot code path: short, factual, no filler, target ≤ 60 lines. If a line would not prevent an agent mistake or save an agent a search, cut it.

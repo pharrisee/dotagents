@@ -48,6 +48,8 @@ Write the model down — entrypoints, the spine (named files and functions), the
 
 ### Phase 2: Review — four sweeps
 
+Use a grug-minded baseline across the sweeps: complexity is the dominant design risk. Prefer the implementation that is easiest to understand and change; reject speculative abstraction, premature splitting, and cleverness that no stable cut point justifies. Understand working fences before recommending removal. Judge duplicated or separated code by locality of behavior and actual maintenance cost, not by style alone.
+
 Strictly sequential — finish one axis before starting the next. Each sweep starts from the spine and surface mapped in Phase 1, then extends over the rest of the tree. Cap each axis at 400 words, findings ranked worst-first.
 
 - **Correctness**: bugs, broken error handling, unhandled edge cases, races, resource leaks, off-by-one, contract mismatches between callers and callees.

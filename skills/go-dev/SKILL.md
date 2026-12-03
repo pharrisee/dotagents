@@ -8,6 +8,15 @@ license: MIT
 
 Practical habits for working in a Go codebase efficiently. For security see go-audit.
 
+## Grug mindset
+
+- Complexity is the default risk. Prefer a small, direct implementation over an abstraction until a stable cut point emerges.
+- Reach for 80/20 solutions that deliver the required behavior without speculative hooks or future-proofing.
+- Prototype to understand the shape of the system before factoring it across packages or interfaces.
+- Keep behavior near the code that uses it. Understand why a fence exists before removing or reshaping it.
+- Add the smallest test that reproduces a bug, and prefer integration tests at stable boundaries over large unit-test or mock layers.
+- Invest in the debugger and other tools that make the state of a running program obvious.
+
 ## Project layout
 
 - One module can contain a package, a command, or both. Put `go.mod` at the module root and match the module path to the import/repository path.

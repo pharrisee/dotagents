@@ -8,6 +8,12 @@ license: MIT
 
 Find reachable flaws from trust boundaries. Separate scanner or review candidates from verified findings; never report unreachable or theoretical behavior as a flaw.
 
+## Grug mindset
+
+- Prefer direct, bounded controls over speculative security frameworks.
+- Fix the reachable trust-boundary failure first; do not add abstractions or policy layers without a concrete need.
+- Preserve existing security fences until their purpose and failure mode are understood.
+
 ## Map
 
 1. Identify entrypoints, exposed APIs, CLI inputs, configuration, data stores, outbound calls, and third-party dependencies.

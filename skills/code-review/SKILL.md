@@ -8,6 +8,13 @@ license: MIT
 
 Review only the requested change; preserve the repository's existing contracts and conventions.
 
+## Grug mindset
+
+- Complexity is the dominant review risk. Reject abstractions that solve only hypothetical futures or make stable behavior harder to trace.
+- Prefer the smallest change that delivers the requested behavior. Call out unnecessary frameworks, indirection, mock layers, and premature factoring.
+- Preserve working fences until their purpose is established. Recommend a small, reversible refactor when the current shape blocks the change.
+- Failing behavior should get a focused regression test first; implementation-pure unit tests and mock-heavy tests do not compensate for missing integration coverage.
+
 ## Scope
 
 1. Identify the change set from the unstaged diff, staged diff, commit, or pull request the user names.
