@@ -1,6 +1,6 @@
 ---
 name: go-audit
-description: "Security audit of a Go project — finds exploitable flaws, not style or general code quality. Use when asked to security-review or audit a Go repo/service/CLI, hunt vulnerabilities, run govulncheck/gosec/staticcheck, check dependencies for CVEs, review auth, crypto, sessions or HTTP hardening, trace injection, SSRF, path traversal, secrets, races, or answer \"is this safe to ship\" for Go. For a whole-project review spanning correctness/design/hygiene of any codebase, use the review skill."
+description: "Security audit of a Go project — finds exploitable flaws, not style or general code quality. Use when asked to security-review or audit a Go repo/service/CLI, hunt vulnerabilities, run govulncheck/gosec/staticcheck, check dependencies for CVEs, review auth, crypto, sessions or HTTP hardening, trace injection, SSRF, path traversal, secrets, races, or answer \"is this safe to ship\" for Go. For non-Go or whole-project review, use security-review or review."
 license: MIT
 ---
 

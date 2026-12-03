@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Whole-project review of a codebase as it stands — not a diff — at two depths: correctness, design, security, hygiene. Use when the user says \"grok\" or \"grok the project\" (deep), says \"skim\" or asks for a quick/light/fast review (quick), or wants a full-codebase audit rather than a review of a change. For a Go-specific security audit with scanners and CVE checks, use the go-audit skill."
+description: "Whole-project review of a codebase as it stands — not a diff — at two depths: correctness, design, security, hygiene. Use when the user says \"grok\" or \"grok the project\" (deep), says \"skim\" or asks for a quick/light/fast review (quick), or wants a full-codebase audit rather than a review of a change. For changed hunks, use code-review; for a Go-specific security audit with scanners and CVE checks, use go-audit."
 license: MIT
 ---
 
