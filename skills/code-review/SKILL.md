@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review a diff or proposed code changes for correctness, regressions, test gaps, and maintainability. Use after implementation, before merge, or when asked to review changed hunks, a pull request, a patch, or a commit. For a whole-project review as it stands, use review."
+description: "Review a diff or proposed code changes for correctness, regressions, test gaps, and maintainability. Use before committing a thematic change, before merging a topic branch or pull request, or when asked to review changed hunks, a patch, or a commit. For a whole-project review as it stands, use review."
 license: MIT
 ---
 
@@ -21,6 +21,14 @@ Review only the requested change; preserve the repository's existing contracts a
 2. Read the change's callers and callees before judging a hunk.
 3. Trace changed behavior through the real call path; do not report defects based on plausibility alone.
 4. Keep findings focused on regressions or new defects introduced by this change.
+
+## Git-flow checkpoints
+
+- **Before a thematic commit**: review the staged diff. This is the normal review point for a direct `main` change that has enough risk or complexity to warrant review.
+- **Before merging a topic branch**: review the branch diff against `main`, or review the final pull-request/commit range. Do not review an empty or already-integrated range.
+- **After implementation, before commit or merge**: run relevant tests before the review, then review both the behavior and test gap.
+- **On direct `main`**: the workflow permits small, low-risk changes without a branch or merge review. A user-requested or risky-change review remains appropriate.
+- **Do not review** merely because a commit was just created; review the changed hunks before that commit, or the full topic range before integration.
 
 ## Sweep
 

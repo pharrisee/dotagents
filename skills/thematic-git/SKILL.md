@@ -26,10 +26,11 @@ Switch to topic branches and review before integration when changes are risky, c
 1. Inspect the repository's existing branch protections, CI, release process, deployment environments, and contributor instructions. Preserve established conventions unless the user asks to change them.
 2. Start each feature, fix, or maintenance task on a focused branch from the current `main` (or the repository's documented integration branch). Use an issue or task reference in the branch name when available.
 3. Keep the branch short-lived and scoped to one coherent outcome. Commit changes as they are ready, run relevant checks, and submit them for review through the project's normal process.
-4. Integrate reviewed, passing work into `main`. Treat `main` as the source of truth for ongoing development; avoid a separate `develop` branch unless the project already depends on one for a concrete reason.
-5. Promote a tested `main` revision through existing pre-production environments (for example, test, staging, acceptance) in order. Prefer deploying the same commit at each stage. Promote to production only after the project's required checks and approvals pass.
-6. If deployments require an explicit production branch, update it from the exact revision being released from `main`; keep it a promotion/release pointer, not a second development line. If deployments use tags or a release pipeline instead, follow that existing mechanism rather than adding a production branch.
-7. For supported older releases or maintained API versions, use a release branch only when ongoing independent fixes are required. Apply fixes to the oldest applicable supported line and forward-port them to newer supported lines and `main`, ensuring each line receives the fix.
+4. Before merging or integrating a topic branch, run `code-review` against the branch diff. Before committing a direct `main` change that is risky or user-requested for review, run `code-review` against the staged diff. Low-risk direct changes do not require a branch or automatic review gate.
+5. Integrate reviewed, passing work into `main`. Treat `main` as the source of truth for ongoing development; avoid a separate `develop` branch unless the project already depends on one for a concrete reason.
+6. Promote a tested `main` revision through existing pre-production environments (for example, test, staging, acceptance) in order. Prefer deploying the same commit at each stage. Promote to production only after the project's required checks and approvals pass.
+7. If deployments require an explicit production branch, update it from the exact revision being released from `main`; keep it a promotion/release pointer, not a second development line. If deployments use tags or a release pipeline instead, follow that existing mechanism rather than adding a production branch.
+8. For supported older releases or maintained API versions, use a release branch only when ongoing independent fixes are required. Apply fixes to the oldest applicable supported line and forward-port them to newer supported lines and `main`, ensuring each line receives the fix.
 
 ## Accumulated changes and thematic commits
 
