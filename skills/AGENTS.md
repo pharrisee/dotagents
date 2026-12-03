@@ -11,8 +11,6 @@ Index of skills in this directory. Each skill is a `SKILL.md` under `<name>/`; t
 - `review` — whole-project review; "grok" = deep, "skim" = quick.
 - `thematic-git` — apply GitLab Flow to branches, promotion, releases, and thematic commits.
 - `writing-for-agents` — writing docs agents consume (skills, AGENTS.md). Mechanics in `writing-for-agents/SKILL-MECHANICS.md`.
-- `find-mcps` — discover and configure MCP servers from the official registry.
-- `find-skills` — discover and install agent skills.
 
 ## Conventions
 
