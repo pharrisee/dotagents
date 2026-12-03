@@ -6,7 +6,7 @@ Index of skills in this directory. Each skill is a `SKILL.md` under `<name>/`; t
 
 - [`go-audit`](go-audit/SKILL.md)
 - [`go-dev`](go-dev/SKILL.md)
-- [`grug`](grug/SKILL.md)
+- [`grug`](grug/SKILL.md) — general simplicity and complexity reduction
 - [`review`](review/SKILL.md)
 - [`thematic-git`](thematic-git/SKILL.md)
 - [`writing-for-agents`](writing-for-agents/SKILL.md)

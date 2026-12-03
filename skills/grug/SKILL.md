@@ -1,16 +1,12 @@
 ---
 name: grug
-description: Grug-brain simplicity for writing, reviewing, or refactoring code in any language. Use when the user says "grug", when reviewing code for complexity creep, premature abstraction, or speculative generality, or when complexity threatens a codebase — even if they don't explicitly ask for a "grug" review. Also use for Go work and Go design questions (naming, interfaces, errors, goroutines, package layout), where the Effective Go addendum applies.
+description: Grug-brain simplicity for writing, reviewing, or refactoring code in any language. Use when the user says "grug", when reviewing code for complexity creep, premature abstraction, or speculative generality, or when complexity threatens a codebase — even if they don't explicitly ask for a "grug" review.
 license: MIT
 ---
 
 # grug
 
 Rules for writing and reviewing code in any language, distilled from [grugbrain.dev](https://grugbrain.dev/). Complexity is the enemy: it enters through features nobody needs, abstractions built too early, and cleverness nobody can debug. When two rules conflict, simpler code wins.
-
-## Language addenda
-
-Read [`references/go.md`](references/go.md) before writing or reviewing Go code: it adds Effective Go idioms (naming, doc comments, errors, defer, receivers) and concurrency rules on top of this core.
 
 ## Stance
 

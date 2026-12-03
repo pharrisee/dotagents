@@ -1,12 +1,12 @@
 ---
 name: go-dev
-description: "Go development workflow: project layout, go commands, testing, and token-efficient habits for agents. Use when working in a Go codebase — building, testing, navigating modules, running go doc/vet/fmt, or when unsure of the idiomatic command or file placement. Complements grug (idioms/design) and go-audit (security)."
+description: "Go development workflow: project layout, idioms, commands, concurrency, testing, and token-efficient habits for agents. Use when working in a Go codebase — building, testing, navigating modules, formatting, naming, handling errors, or reviewing goroutines. Complements go-audit (security)."
 license: MIT
 ---
 
 # Go development workflow
 
-Practical habits for working in a Go codebase efficiently. For idioms, naming, and concurrency see the grug Go addendum; for security see go-audit.
+Practical habits for working in a Go codebase efficiently. For security see go-audit.
 
 ## Project layout
 
@@ -14,6 +14,21 @@ Practical habits for working in a Go codebase efficiently. For idioms, naming, a
 - `cmd/<name>/main.go` for binaries, `internal/` for packages not meant to be imported, top-level packages for reusable libraries. Don't create `pkg/` unless you're publishing a library.
 - Don't over-structure early: a flat package is fine until a second concern appears. Resist `utils`, `helpers`, `common`.
 - Generated files: mark with `// Code generated ... DO NOT EDIT.` and commit them; never hand-edit.
+
+## Idioms
+
+- Run `gofmt`/`goimports` on every touched file. Use `MixedCaps`, no underscores; use lowercase one-word package names and drop package-name stutter (`bufio.Reader`, `ring.New`, `once.Do`).
+- Getters drop `Get`: `obj.Owner()`, `obj.SetOwner(user)`. One-method interfaces use `-er` names (`Reader`, `Writer`, `Formatter`).
+- Exported symbols need full-sentence doc comments whose first sentence starts with the declared name. Other comments explain why, not what.
+- Use guard clauses instead of `else` after a return. Wrap returned errors with origin context: `fmt.Errorf("parse config %s: %w", path, err)`. Error strings stay lowercase and omit trailing punctuation.
+- Defer cleanup immediately after successful acquisition: `defer f.Close()`, `defer mu.Unlock()`. Use panic only for impossible states or init failures the process cannot survive.
+- Use pointer receivers for mutation or large types; keep receiver style consistent within a type.
+
+## Concurrency
+
+- Share memory by communicating where ownership moves; use a mutex for genuinely shared state. Prefer independent handlers or job queues over complex shared state.
+- Every goroutine has an owner and an exit. Name who starts it and how context cancellation or a done channel stops it. A goroutine that outlives its purpose is a leak.
+- Pass `context.Context` as the first parameter across cancellation, deadline, or request-value boundaries.
 
 ## Finding things (cheap first)
 
