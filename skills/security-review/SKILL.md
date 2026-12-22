@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: "Security review of a language-neutral codebase, service, infrastructure change, or data flow. Use when asked to find vulnerabilities, assess exploitability, review auth or trust boundaries, audit dependencies, or answer whether a system is safe to ship. For Go-specific scanners and CVE tracing, use go-audit."
+description: "Deep exploitability audit of a codebase, service, infrastructure change, or data flow — trace attacker-controlled input to a sink, prove reachability, convict or kill each candidate. Use when asked to find vulnerabilities, trace injection or SSRF or traversal, hunt authz bypass, review a trust boundary, or verify a suspected flaw. For a fast pre-launch checklist of an AI-built web app, use vibe-security; for Go scanners and CVE tracing, use go-audit."
 license: MIT
 ---
 
