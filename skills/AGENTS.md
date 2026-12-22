@@ -13,7 +13,7 @@ Index of skills in this directory. Each skill is a `SKILL.md` (or `SKILL.MD`) un
 - [`code-review`](code-review/SKILL.md) — Review a diff or commit for regressions, correctness, tests, design, and changed-code security.
 - [`security-review`](security-review/SKILL.md) — Language-neutral vulnerability review across web, infrastructure, dependencies, and trust boundaries.
 - [`vibe-security`](vibe-security/SKILL.md) — Pre-launch security pass on an AI-built app: keys, authz/IDOR, RLS, input/output, OWASP LLM Top 10, supply chain, deploy.
-- [`review`](review/SKILL.md) — Whole-project review: use `grok` for deep analysis or `skim` for a quick pass.
+- [`review`](review/SKILL.md) — Whole-project review: use `grok` for deep analysis, `skim` for a quick pass, `understand` to document what exists without hunting issues, or `brief` for a short summary.
 - [`thematic-git`](thematic-git/SKILL.md) — GitLab Flow, releases, branch promotion, and thematic commits.
 - [`writing-for-agents`](writing-for-agents/SKILL.md) — Write concise skills and AGENTS.md/CLAUDE.md documents for reliable agent consumption.
 - [`humanize`](humanize/SKILL.MD) — Write prose with an authored voice: de-slopping, voice rewrites, and avoiding assistant-shaped text (skill name `write-like-a-person`).

@@ -8,6 +8,8 @@ Collection of agent skills for coding, UI, review, Go development, security, and
 | --- | --- |
 | Review a diff, patch, commit, or proposed change | [code-review](skills/code-review/SKILL.md) |
 | Review a whole codebase, deep or quick | [review](skills/review/SKILL.md) |
+| Understand or document what a codebase does | [review](skills/review/SKILL.md) |
+| Get a brief summary of what a codebase does | [review](skills/review/SKILL.md) |
 | Find exploitable flaws and prove reachability | [security-review](skills/security-review/SKILL.md) |
 | Check an AI-built web app before launch | [vibe-security](skills/vibe-security/SKILL.md) |
 | Audit Go code, tools, dependencies, or CVEs | [go-audit](skills/go-audit/SKILL.md) |
@@ -58,9 +60,9 @@ Collection of agent skills for coding, UI, review, Go development, security, and
   - **Use when:** reviewing changed hunks, a patch, or a commit; before committing a thematic change; before merging a topic branch or pull request.
   - **Triggers:** `code review`, `review this diff`, `review this patch`, `review this commit`, `changed hunks`, `before merge`, `pre-commit review`.
   - **Route elsewhere:** whole-project review -> [review](skills/review/SKILL.md); exploitability tracing -> [security-review](skills/security-review/SKILL.md); Go security scanners -> [go-audit](skills/go-audit/SKILL.md).
-- [review](skills/review/SKILL.md) — Whole-project review of a codebase as it stands — not a diff — covering correctness, design, security, and hygiene at two depths.
-  - **Use when:** the user says `grok` or `grok the project` for a deep review, or `skim` / asks for a quick, light, or fast review; or wants a full-codebase audit rather than a review of a change.
-  - **Triggers:** `grok`, `grok the project`, `skim`, `quick review`, `light review`, `fast review`, `full-codebase audit`, `review the whole project`.
+- [review](skills/review/SKILL.md) — Whole-project review of a codebase as it stands — not a diff — covering correctness, design, security, and hygiene at two depths, plus understand and brief modes that document what exists without hunting issues.
+  - **Use when:** the user says `grok` or `grok the project` for a deep review, `skim` / asks for a quick, light, or fast review, or `understand` / asks what the codebase does or how it works (documentation mode), or `brief` for a short summary; or wants a full-codebase audit rather than a review of a change.
+  - **Triggers:** `grok`, `grok the project`, `skim`, `understand`, `explain the codebase`, `brief`, `brief summary`, `quick review`, `light review`, `fast review`, `full-codebase audit`, `review the whole project`.
   - **Route elsewhere:** changed hunks -> [code-review](skills/code-review/SKILL.md); Go security audit with scanners and CVE checks -> [go-audit](skills/go-audit/SKILL.md).
 - [security-review](skills/security-review/SKILL.md) — Deep exploitability audit of a codebase, service, infrastructure change, or data flow: trace attacker-controlled input to a sink, prove reachability, and convict or kill each candidate.
   - **Use when:** asked to find vulnerabilities, trace injection, SSRF, or traversal, hunt authz bypass, review a trust boundary, or verify a suspected flaw.

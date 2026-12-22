@@ -1,12 +1,32 @@
 ---
 name: review
-description: "Whole-project review of a codebase as it stands — not a diff — at two depths: correctness, design, security, hygiene. Use when the user says \"grok\" or \"grok the project\" (deep), says \"skim\" or asks for a quick/light/fast review (quick), or wants a full-codebase audit rather than a review of a change. For changed hunks, use code-review; for a Go-specific security audit with scanners and CVE checks, use go-audit."
+description: "Whole-project review of a codebase as it stands — not a diff — to review at two depths (correctness, design, security, hygiene) or to explain what exists without hunting issues. Use when the user says \"grok\" or \"grok the project\" (deep), says \"skim\" or asks for a quick/light/fast review (quick), says \"understand\" or asks what the codebase does or how it works (documentation mode), says \"brief\" (short documentation summary), or wants a full-codebase audit rather than a review of a change. For changed hunks, use code-review; for a Go-specific security audit with scanners and CVE checks, use go-audit."
 license: MIT
 ---
 
-Whole-project review. Scope is the codebase as it stands, not a diff: no git ranges, no changed-file filters. Single agent throughout — no sub-agents. The trigger word picks the mode: **grok** → deep, **skim** (or a quick/light/fast review) → quick.
+Whole-project review. Scope is the codebase as it stands, not a diff: no git ranges, no changed-file filters. Single agent throughout — no sub-agents. The trigger word picks the mode: **grok** → deep, **skim** (or a quick/light/fast review) → quick, **understand** → document what exists, **brief** → short version of understand.
 
-Shared evidence bar, both modes: record every finding as *file:symbol* → what's wrong → why it matters → suggested fix, verified by tracing the actual call paths — never from plausibility alone.
+Shared evidence bar for quick and deep modes: record every finding as *file:symbol* → what's wrong → why it matters → suggested fix, verified by tracing the actual call paths — never from plausibility alone.
+
+## Understand mode
+
+Explain the codebase as it stands; do not hunt for issues, rank findings, or suggest changes unless asked.
+
+Read, in this order:
+
+1. **README + dependency manifest**: stated purpose, dependencies, how it is built and run.
+2. **Skeleton**: entrypoint(s), module layout, build/run config.
+3. **Spine**: the path a request/input takes end to end, traced through the real files.
+4. **Surface**: what the project exposes — HTTP routes, CLI flags, exported APIs, embedded assets.
+5. **Docs and tests**: stated intent, contracts, and what the tests actually pin down.
+
+Output a structured walkthrough: what the project does, entrypoints, the spine (named files and functions), the exposed surface, main components and their responsibilities, external dependencies, and where the main contracts live. Cite `file:symbol` for each claim. Note gaps or stale docs only as description, not as findings. Completion criterion: a reader could navigate the repo and know where each behavior lives without opening it cold.
+
+## Brief mode
+
+A short version of understand mode. Explain what the codebase is and how it works; do not hunt for issues, rank findings, or suggest changes.
+
+Skim the README, dependency manifest, entrypoints, and main spine. Output at most one short paragraph or five bullets covering: what the project does, its entrypoints, the main data flow, and its exposed surface. Cite `file:symbol` for key claims. Stop as soon as the reader can orient themselves in the repo.
 
 ## Quick mode
 
