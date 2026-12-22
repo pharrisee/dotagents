@@ -1,6 +1,6 @@
 ---
 name: go-web
-description: "Build and maintain Go web applications with net/http, HTML templates, static CSS and JavaScript assets, Server-Sent Events, WebSockets, middleware, sessions, databases, and browser/server integration. Use for HTTP handlers, routing, templating, SSE streams, WebSocket upgrades, authentication, CORS, CSRF, graceful shutdown, or integration tests. For gomponents components and pages, use gomponents."
+description: "Build and maintain Go web applications with net/http, HTML templates, static CSS and JavaScript assets, Server-Sent Events, WebSockets, middleware, sessions, databases, and browser/server integration. Use for HTTP handlers, routing, templating, SSE streams, WebSocket upgrades, authentication, CORS, CSRF, graceful shutdown, or integration tests. For templ components and pages, use templ. For gomponents components and pages, use gomponents."
 license: MIT
 ---
 
@@ -41,6 +41,10 @@ Prefer the standard library unless a framework or library is already established
 ## gomponents
 
 When the repository uses gomponents (`maragu.dev/gomponents`) or wants pure-Go HTML components, follow the [gomponents](../gomponents/SKILL.md) skill. Keep the HTTP boundary, escaping, static-asset, and integration-test rules in this skill.
+
+## templ
+
+When the repository uses templ (`github.com/a-h/templ`, `*.templ` files), follow the [templ](../templ/SKILL.md) skill. Run `templ generate` before build or test, and keep the HTTP boundary, escaping, static-asset, and integration-test rules in this skill.
 
 ## SSE
 
