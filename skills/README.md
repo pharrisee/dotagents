@@ -1,6 +1,6 @@
 # Agent Skills
 
-Collection of agent skills for coding, review, Go development, security, and writing tasks. Each skill directory contains its instructions in `SKILL.md` (except `humanize/SKILL.MD`), with frontmatter `name` and `description`. The description is the selection surface: it names the task, its trigger words, and routes to sibling skills.
+Collection of agent skills for coding, UI, review, Go development, security, and writing tasks. Each skill directory contains its instructions in `SKILL.md` (except `humanize/SKILL.MD`), with frontmatter `name` and `description`. The description is the selection surface: it names the task, its trigger words, and routes to sibling skills.
 
 ## Quick routing
 
@@ -13,7 +13,9 @@ Collection of agent skills for coding, review, Go development, security, and wri
 | Audit Go code, tools, dependencies, or CVEs | [go-audit](go-audit/SKILL.md) |
 | Develop or maintain a Go project | [go-dev](go-dev/SKILL.md) |
 | Build HTML components or pages in Go with gomponents | [gomponents](gomponents/SKILL.md) |
+| Build HTML components or pages in Go with templ | [templ](templ/SKILL.md) |
 | Build a Go HTTP/web application | [go-web](go-web/SKILL.md) |
+| Build server-rendered interactive UI with inert-ui | [inert-ui](inert-ui/SKILL.md) |
 | Choose a branch, release, or commit workflow | [thematic-git](thematic-git/SKILL.md) |
 | Write docs or instructions for agents | [writing-for-agents](writing-for-agents/SKILL.md) |
 | Rewrite prose with a human voice | [humanize](humanize/SKILL.MD) |
@@ -29,15 +31,26 @@ Collection of agent skills for coding, review, Go development, security, and wri
 - [go-web](go-web/SKILL.md) — Build and maintain Go web applications with `net/http`, HTML templates, static CSS and JavaScript assets, Server-Sent Events, WebSockets, middleware, sessions, databases, and browser/server integration.
   - **Use when:** writing HTTP handlers, routing, templates, SSE streams, WebSocket upgrades, authentication, CORS, CSRF, graceful shutdown, or integration tests.
   - **Triggers:** `Go web app`, `net/http`, `HTTP handler`, `Go template`, `SSE`, `WebSocket`, `middleware`, `session`, `CORS`, `CSRF`, `graceful shutdown`.
-  - **Pairs with:** [go-dev](go-dev/SKILL.md) for general Go workflow; [gomponents](gomponents/SKILL.md) for HTML components and pages; [go-audit](go-audit/SKILL.md) for security.
+  - **Pairs with:** [go-dev](go-dev/SKILL.md) for general Go workflow; [templ](templ/SKILL.md) and [gomponents](gomponents/SKILL.md) for HTML components and pages; [go-audit](go-audit/SKILL.md) for security.
 - [gomponents](gomponents/SKILL.md) — Build HTML and UI in pure Go with `maragu.dev/gomponents`: reusable `Node` components, `html` elements and attributes, `components` helpers (`HTML5`, `Classes`, `JoinAttrs`), and `http.Adapt`.
   - **Use when:** a Go project already uses gomponents, imports `maragu.dev/gomponents`, or asks for pages, layouts, forms, tables, navbars, footers, lists, or components as Go functions returning `Node`; converting HTML or templates to Go components; or using helpers such as `El`, `Attr`, `Text`, `Raw`, `Map`, `Group`, `If`, `Iff`, `Classes`, `JoinAttrs`, `HTML5`, or `http.Adapt`.
   - **Triggers:** `gomponents`, `Go HTML components`, `Node component`, `maragu.dev/gomponents`, `HTML5 document`, `Go template alternative`, `El`, `Attr`, `Text`, `Raw`, `Map`, `Group`, `If`, `Iff`, `Classes`, `JoinAttrs`, `http.Adapt`.
   - **Route elsewhere:** `html/template` views or general Go HTTP handlers -> [go-web](go-web/SKILL.md); general Go workflow -> [go-dev](go-dev/SKILL.md).
+- [templ](templ/SKILL.md) — Build HTML and UI in Go with `github.com/a-h/templ`: `.templ` components, Go expressions and control flow, attributes and sanitization, CSS/script handling, fragments, `templ.Handler`, and testing.
+  - **Use when:** a Go project already uses templ, imports `github.com/a-h/templ`, has `*.templ` files, or asks for pages, layouts, forms, tables, navbars, footers, lists, or components in templ syntax; running `templ generate` or `templ fmt`; converting HTML or templates to templ; or using `templ.Component`, `templ.Handler`, `templ.KV`, `templ.Raw`, `templ.JSFuncCall`, `templ.OnceHandle`, `templ.Fragment`, `templ.WithNonce`, or `templ.Flush`.
+  - **Triggers:** `templ`, `.templ`, `templ generate`, `templ fmt`, `templ.Component`, `templ.Handler`, `templ.KV`, `templ.Raw`, `templ.JSFuncCall`, `templ.OnceHandle`, `templ.Fragment`, `templ.WithNonce`, `templ.Flush`, `Go HTML components`.
+  - **Route elsewhere:** `html/template` views or general Go HTTP handlers -> [go-web](go-web/SKILL.md); general Go workflow -> [go-dev](go-dev/SKILL.md); gomponents views -> [gomponents](gomponents/SKILL.md).
 - [go-audit](go-audit/SKILL.md) — Security audit of a Go project that finds exploitable flaws, not style or general code-quality issues.
   - **Use when:** asked to security-review or audit a Go repo, service, or CLI; hunt vulnerabilities; run `govulncheck`, `gosec`, or `staticcheck`; check dependency CVEs; review auth, crypto, sessions, or HTTP hardening; trace injection, SSRF, path traversal, secrets, or races; or answer "is this safe to ship" for Go.
   - **Triggers:** `security audit Go`, `Go vulnerability`, `govulncheck`, `gosec`, `staticcheck`, `dependency CVE`, `Go auth`, `Go crypto`, `race`, `secrets`, `SSRF`, `path traversal`, `safe to ship`.
   - **Route elsewhere:** non-Go or whole-project review -> [security-review](security-review/SKILL.md) or [review](review/SKILL.md).
+
+### Frontend UI
+
+- [inert-ui](inert-ui/SKILL.md) — Build server-rendered interactive UI with `inert-ui` (`inertui.dev`): native HTML components with `in*` props and callbacks, 40 CSS variables, optional commands, `debug.css`, and framework rules for React/Next.js, Solid, Astro, Svelte, plain HTML, web components, htmx, and server-driven UI.
+  - **Use when:** a project imports `inert-ui/react`, `inert-ui/solid`, `inert-ui/astro`, `inert-ui/svelte`, `inert-ui/shadow`, or `inert-ui/commands`; uses inert-ui components or CSS variables; or asks for dialogs, popovers, menus, selects, tabs, toasts, tables, forms, fields, or HTML-first interactive components without client-side state.
+  - **Triggers:** `inert-ui`, `inertui.dev`, `inert-ui/react`, `inert-ui/solid`, `inert-ui/astro`, `inert-ui/svelte`, `inert-ui/shadow`, `inert-ui/commands`, `inTrigger`, `inOpen`, `onInValueChange`, `onInCheckedChange`, `onInOpenChange`, `--in-*`, `40 CSS variables`, `commandfor`, `show-modal`, `debug.css`, `DESIGN.md`, `htmx`.
+  - **Route elsewhere:** general Go HTTP apps or templ/gomponents views -> [go-web](go-web/SKILL.md), [templ](templ/SKILL.md), [gomponents](gomponents/SKILL.md).
 
 ### Review and security
 

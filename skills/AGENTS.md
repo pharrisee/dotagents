@@ -5,8 +5,10 @@ Index of skills in this directory. Each skill is a `SKILL.md` (or `SKILL.MD`) un
 ## Skills
 
 - [`go-dev`](go-dev/SKILL.md) — Go projects: module layout, idioms, commands, testing, profiling, and concurrency.
-- [`go-web`](go-web/SKILL.md) — Go HTTP applications: handlers, templates, assets, SSE, WebSockets, sessions, databases, and integration tests; routes gomponents views to [`gomponents`](gomponents/SKILL.md).
+- [`go-web`](go-web/SKILL.md) — Go HTTP applications: handlers, templates, assets, SSE, WebSockets, sessions, databases, and integration tests; routes templ and gomponents views to their skills.
 - [`gomponents`](gomponents/SKILL.md) — Go HTML components: `Node` composition, `html`/`components`/`http` packages, escaping, and testing.
+- [`templ`](templ/SKILL.md) — Go HTML components with templ: `.templ` syntax, generate/fmt, attributes, CSS/scripts, fragments, HTTP handlers, and testing.
+- [`inert-ui`](inert-ui/SKILL.md) — Server-rendered interactive UI with inert-ui: native components, `in*` props/callbacks, CSS variables, commands, debug.css, and framework rules.
 - [`go-audit`](go-audit/SKILL.md) — Go vulnerability audit: reachable flaws, scanners, dependency risk, and security triage.
 - [`code-review`](code-review/SKILL.md) — Review a diff or commit for regressions, correctness, tests, design, and changed-code security.
 - [`security-review`](security-review/SKILL.md) — Language-neutral vulnerability review across web, infrastructure, dependencies, and trust boundaries.
