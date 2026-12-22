@@ -74,7 +74,7 @@ Skills for Go work, UI, code and security review, Git workflow, and writing. Eac
 
 ### Workflow and documentation
 
-- [thematic-git](skills/thematic-git/SKILL.md) — GitLab Flow for branches, environment promotion, releases, and accumulated work.
+- [thematic-git](skills/thematic-git/SKILL.md) — GitLab Flow for branches, environment promotion, releases, and accumulated work. *Thematic* means each commit carries one logical change (a bug fix, a feature, or its directly needed tests/docs), not a bundle of files that happen to sit in the same directory.
   - **Use when:** choosing a branch workflow, preparing a release, promoting between environments, or organizing changes into thematic commits.
   - **Triggers:** `branch workflow`, `GitLab Flow`, `release`, `environment promotion`, `promote to staging`, `promote to production`, `thematic commits`, `split commits`.
 - [writing-for-agents](skills/writing-for-agents/SKILL.md) — Write documents an agent reads: skills, `skills/AGENTS.md` / `CLAUDE.md`, or any other agent-facing doc.
