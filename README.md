@@ -1,6 +1,6 @@
 # Agent Skills
 
-Skills for Go work, UI, code and security review, Git workflow, and writing. Each skill is a directory under `skills/` with one instruction file, `SKILL.md` (`skills/humanize/SKILL.MD` is the exception), whose frontmatter carries a `name` and a `description`. That description is the selection surface: it names the task, its trigger words, and the sibling skills to route to.
+Skills for Go work, UI, code and security review, Git workflow, and writing. Each skill is a directory under `skills/` with one instruction file, `SKILL.md`, whose frontmatter carries a `name` and a `description`. That description is the selection surface: it names the task, its trigger words, and the sibling skills to route to.
 
 ## Quick routing
 
@@ -19,7 +19,7 @@ Skills for Go work, UI, code and security review, Git workflow, and writing. Eac
 | Build hypermedia-driven web apps with htmx 4 | `htmx`, `hx-get`, `hx-swap` | [htmx](skills/htmx/SKILL.md) |
 | Choose a branch, release, or commit workflow | `branch workflow`, `release`, `thematic commits` | [thematic-git](skills/thematic-git/SKILL.md) |
 | Write docs or instructions for agents | `write a skill`, `AGENTS.md`, `CLAUDE.md` | [writing-for-agents](skills/writing-for-agents/SKILL.md) |
-| Rewrite prose in a human voice | `humanize`, `de-slop`, `add voice` | [humanize](skills/humanize/SKILL.MD) |
+| Rewrite prose in a human voice | `humanize`, `de-slop`, `add voice` | [humanize](skills/humanize/SKILL.md) |
 
 ## Skills
 
@@ -88,7 +88,7 @@ Skills for Go work, UI, code and security review, Git workflow, and writing. Eac
 
 ### Writing
 
-- [humanize](skills/humanize/SKILL.MD) — Write prose that reads like a person with a point of view wrote it. Skill name: `write-like-a-person`.
+- [humanize](skills/humanize/SKILL.md) — Write prose that reads like a person with a point of view wrote it. Skill name: `write-like-a-person`.
   - **Use when:** drafting or rewriting text that should feel authored rather than assembled — essays, newsletters, opinion pieces, personal notes, brand voice work, or drafts that read generic, over-smoothed, or assistant-shaped.
   - **Triggers:** `write this like a human`, `make it sound like me`, `de-slop`, `add voice`, `humanize this`, `sounds like AI`, `consensus-middle prose`.
 
