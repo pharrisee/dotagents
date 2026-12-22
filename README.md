@@ -4,23 +4,21 @@ Collection of agent skills for coding, UI, review, Go development, security, and
 
 ## Quick routing
 
-| Goal | Start with |
-| --- | --- |
-| Review a diff, patch, commit, or proposed change | [code-review](skills/code-review/SKILL.md) |
-| Review a whole codebase, deep or quick | [review](skills/review/SKILL.md) |
-| Understand or document what a codebase does | [review](skills/review/SKILL.md) |
-| Get a brief summary of what a codebase does | [review](skills/review/SKILL.md) |
-| Find exploitable flaws and prove reachability | [security-review](skills/security-review/SKILL.md) |
-| Check an AI-built web app before launch | [vibe-security](skills/vibe-security/SKILL.md) |
-| Audit Go code, tools, dependencies, or CVEs | [go-audit](skills/go-audit/SKILL.md) |
-| Develop or maintain a Go project | [go-dev](skills/go-dev/SKILL.md) |
-| Build HTML components or pages in Go with gomponents | [gomponents](skills/gomponents/SKILL.md) |
-| Build HTML components or pages in Go with templ | [templ](skills/templ/SKILL.md) |
-| Build a Go HTTP/web application | [go-web](skills/go-web/SKILL.md) |
-| Build server-rendered interactive UI with inert-ui | [inert-ui](skills/inert-ui/SKILL.md) |
-| Choose a branch, release, or commit workflow | [thematic-git](skills/thematic-git/SKILL.md) |
-| Write docs or instructions for agents | [writing-for-agents](skills/writing-for-agents/SKILL.md) |
-| Rewrite prose with a human voice | [humanize](skills/humanize/SKILL.MD) |
+| Goal | Triggers | Start with |
+| --- | --- | --- |
+| Review a diff, patch, commit, or proposed change | `code review`, `review this diff`, `review this patch`, `review this commit`, `changed hunks`, `before merge` | [code-review](skills/code-review/SKILL.md) |
+| Review, understand, or summarize a whole codebase | `grok`, `skim`, `quick review`, `full-codebase audit`, `understand`, `explain the codebase`, `brief`, `brief summary` | [review](skills/review/SKILL.md) |
+| Find exploitable flaws and prove reachability | `find vulnerabilities`, `trace injection`, `SSRF`, `path traversal`, `authz bypass`, `trust boundary` | [security-review](skills/security-review/SKILL.md) |
+| Check an AI-built web app before launch | `is my app safe to ship`, `audit this AI-built app`, `vibe-coded` | [vibe-security](skills/vibe-security/SKILL.md) |
+| Audit Go code, tools, dependencies, or CVEs | `security audit`, `govulncheck`, `gosec`, `staticcheck`, `CVE` | [go-audit](skills/go-audit/SKILL.md) |
+| Develop or maintain a Go project | `Go project`, `Go module`, `Go tests`, `Go formatting` | [go-dev](skills/go-dev/SKILL.md) |
+| Build HTML components or pages in Go with gomponents | `gomponents`, `maragu.dev/gomponents` | [gomponents](skills/gomponents/SKILL.md) |
+| Build HTML components or pages in Go with templ | `templ`, `github.com/a-h/templ`, `*.templ` | [templ](skills/templ/SKILL.md) |
+| Build a Go HTTP/web application | `net/http`, `HTTP handlers`, `routing`, `middleware`, `SSE`, `WebSocket` | [go-web](skills/go-web/SKILL.md) |
+| Build server-rendered interactive UI with inert-ui | `inert-ui`, `inertui.dev`, `dialogs`, `popovers`, `menus`, `toasts` | [inert-ui](skills/inert-ui/SKILL.md) |
+| Choose a branch, release, or commit workflow | `branch workflow`, `release`, `thematic commits`, `GitLab Flow` | [thematic-git](skills/thematic-git/SKILL.md) |
+| Write docs or instructions for agents | `write a skill`, `update AGENTS.md`, `CLAUDE.md`, `condense instructions` | [writing-for-agents](skills/writing-for-agents/SKILL.md) |
+| Rewrite prose in a human voice | `write this like a human`, `make it sound like me`, `de-slop`, `add voice` | [humanize](skills/humanize/SKILL.MD) |
 
 ## Skills
 
