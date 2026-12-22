@@ -16,6 +16,7 @@ Skills for Go work, UI, code and security review, Git workflow, and writing. Eac
 | Build HTML components or pages in Go with templ | `templ`, `.templ` | [templ](skills/templ/SKILL.md) |
 | Build a Go HTTP/web application | `net/http`, `middleware`, `SSE`, `WebSocket` | [go-web](skills/go-web/SKILL.md) |
 | Build server-rendered interactive UI with inert-ui | `inert-ui`, `dialogs`, `popovers` | [inert-ui](skills/inert-ui/SKILL.md) |
+| Build hypermedia-driven web apps with htmx 4 | `htmx`, `hx-get`, `hx-swap` | [htmx](skills/htmx/SKILL.md) |
 | Choose a branch, release, or commit workflow | `branch workflow`, `release`, `thematic commits` | [thematic-git](skills/thematic-git/SKILL.md) |
 | Write docs or instructions for agents | `write a skill`, `AGENTS.md`, `CLAUDE.md` | [writing-for-agents](skills/writing-for-agents/SKILL.md) |
 | Rewrite prose in a human voice | `humanize`, `de-slop`, `add voice` | [humanize](skills/humanize/SKILL.MD) |
@@ -51,6 +52,10 @@ Skills for Go work, UI, code and security review, Git workflow, and writing. Eac
   - **Use when:** a project imports `inert-ui/react`, `inert-ui/solid`, `inert-ui/astro`, `inert-ui/svelte`, `inert-ui/shadow`, or `inert-ui/commands`; uses inert-ui components or CSS variables; or asks for dialogs, popovers, menus, selects, tabs, toasts, tables, forms, fields, or HTML-first interactive components without client-side state.
   - **Triggers:** `inert-ui`, `inertui.dev`, `inert-ui/react`, `inert-ui/solid`, `inert-ui/astro`, `inert-ui/svelte`, `inert-ui/shadow`, `inert-ui/commands`, `inTrigger`, `inOpen`, `onInValueChange`, `onInCheckedChange`, `onInOpenChange`, `--in-*`, `40 CSS variables`, `commandfor`, `show-modal`, `debug.css`, `DESIGN.md`, `htmx`.
   - **Route elsewhere:** general Go HTTP apps or templ/gomponents views -> [go-web](skills/go-web/SKILL.md), [templ](skills/templ/SKILL.md), [gomponents](skills/gomponents/SKILL.md).
+- [htmx](skills/htmx/SKILL.md) — Build hypermedia-driven web apps with htmx 4: `hx-*` requests, triggers, targeting, swaps, forms, inheritance, OOB swaps and `hx-partial`, boosting, history, headers, streaming HTML, scripting hooks, CSP, and security.
+  - **Use when:** a project includes htmx or asks for `hx-*` attributes, partial HTML swaps, progressive enhancement without a JSON API, or htmx config, events, extensions, or migration from htmx 2.
+  - **Triggers:** `htmx`, `hx-get`, `hx-post`, `hx-trigger`, `hx-target`, `hx-swap`, `hx-boost`, `hx-partial`, `out-of-band swap`, `HX-Trigger`, `hx-sse`, `hx-ws`, `hx-on`.
+  - **Route elsewhere:** Go server-side handlers for htmx fragments -> [go-web](skills/go-web/SKILL.md); non-htmx interactive UI -> [inert-ui](skills/inert-ui/SKILL.md).
 
 ### Review and security
 
