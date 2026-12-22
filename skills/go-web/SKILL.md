@@ -6,7 +6,7 @@ license: MIT
 
 # Go web development
 
-Prefer the standard library unless a framework or library is already established in the repository.
+Prefer the standard library unless a framework or library is already established in the repository. Use [Effective Go](https://go.dev/doc/effective_go) as the baseline for language idiom; this skill covers the web-specific rules.
 
 ## Grug mindset
 
@@ -14,6 +14,13 @@ Prefer the standard library unless a framework or library is already established
 - Keep each handler's behavior close to the route and render the data it owns. Add packages or middleware only when a cut point becomes stable.
 - Prototype a real request/response, SSE stream, or WebSocket exchange before designing protocols around it.
 - Prefer integration tests with real `net/http` handlers and a small end-to-end suite over mock-heavy unit tests.
+
+## Language and API idioms
+
+- Accept interfaces such as `http.Handler`, `io.Reader`, and `io.Writer`; return concrete types. Middleware is `func(http.Handler) http.Handler`.
+- Return errors with context; map them to status codes at one boundary. Keep panics out of request handling.
+- `defer r.Body.Close()` after acquiring the body; check write and flush errors where the protocol depends on them.
+- Pass `context.Context` first; every background goroutine needs an owner, a stop path, and cleanup on disconnect.
 
 ## HTTP and routing
 

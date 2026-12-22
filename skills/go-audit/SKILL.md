@@ -61,6 +61,16 @@ Scanners miss authz logic, taint across packages, and design-level flaws. Work t
 - **Supply chain**: `replace` to forks, unpinned `go install` in CI, missing `go.sum` entries, `GOPROXY`/`GOFLAGS` overrides, vendored code drifting from `go.mod`, build tags that change what ships.
 - **Fail-open logic**: ignored errors on security paths (`_ =` on permission checks, writes, `Close` after write), defaults that allow rather than deny, TOCTOU between check and use, integer truncation in length/ID checks, auth comparisons with `<=` where `<` was meant.
 
+## Effective Go baseline
+
+[Effective Go](https://go.dev/doc/effective_go) is the baseline for language idiom. Style alone is not a finding; escalate an idiom failure only when it makes a reachable security path fail.
+
+- `err` shadowed by `:=` on a security path, or an ignored error that leaves a check or write half-done.
+- `recover` swallowing a failure and continuing; `panic` reachable from input.
+- Type assertion without comma-ok, or a write to a nil map reachable from input.
+- `defer` in a long loop retaining files or locks; copied `sync.Mutex`/`WaitGroup`.
+- Goroutine closure over a loop variable on modules below Go 1.22.
+
 ## Phase 3 — Verify and triage
 
 For each candidate, answer three questions in order: is it reachable from a boundary; is the input attacker-controlled; what does the attacker get? Trace the real call path. Cheap proof (a `_test.go`, a localhost `curl`) upgrades a finding to `[verified]`; otherwise mark `[unverified]` and say what blocked it.

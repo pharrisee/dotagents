@@ -6,7 +6,7 @@ license: MIT
 
 # Go development workflow
 
-Practical habits for working in a Go codebase efficiently. For security see go-audit.
+Practical habits for working in a Go codebase efficiently. Use [Effective Go](https://go.dev/doc/effective_go) as the baseline for language-level style; this skill adds modules, generics, tooling, and current practice. For security see go-audit.
 
 ## Grug mindset
 
@@ -32,12 +32,16 @@ Practical habits for working in a Go codebase efficiently. For security see go-a
 ## Idioms
 
 - Run `gofmt`/`goimports` on every touched file. Use `MixedCaps`, no underscores; use lowercase one-word package names and drop package-name stutter (`bufio.Reader`, `ring.New`, `once.Do`).
+- Use `if`/`switch` initializers to scope errors and temporaries; write multiway branches as `switch`; use labeled `break`/`continue` when nesting requires it.
+- Return multiple values instead of out-parameters. Name results only when they clarify the signature or a short function uses a bare `return`.
+- Use `new` for zeroed values and `make` only for slices, maps, and channels; prefer composite literals (`&T{...}`) over allocate-then-assign.
+- Use comma-ok for map lookups and type assertions; use the blank identifier for intentional discards; compose with embedding rather than forwarding boilerplate.
 - Getters drop `Get`: `obj.Owner()`, `obj.SetOwner(user)`. One-method interfaces use `-er` names (`Reader`, `Writer`, `Formatter`).
 - Every exported name and package needs a doc comment. Begin package comments with `Package name`; begin command package comments with the command name. Begin exported declarations with the declared name.
 - Keep comments complete and helpful; explain behavior, results, and side effects rather than restating implementation.
 - Aim for useful zero values. Document what a zero value provides and whether a type is safe for concurrent use.
 - Use guard clauses instead of `else` after a return. Wrap returned errors with origin context: `fmt.Errorf("parse config %s: %w", path, err)`. Error strings stay lowercase and omit trailing punctuation.
-- Defer cleanup immediately after successful acquisition: `defer f.Close()`, `defer mu.Unlock()`. Use panic only for impossible states or init failures the process cannot survive.
+- Defer cleanup immediately after successful acquisition: `defer f.Close()`, `defer mu.Unlock()`. Deferred arguments evaluate when `defer` runs and calls run LIFO; keep defer out of long loops. Use panic only for impossible states or init failures the process cannot survive.
 - Use pointer receivers for mutation or large types; keep receiver style consistent within a type.
 
 ## Generics
